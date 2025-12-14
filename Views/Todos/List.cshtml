@@ -1,0 +1,32 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<a asp-action="Add" class="btn btn-primary">Create New Todo</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>State</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var todo in ViewBag.todos)
+        {
+            <tr>
+                <td>@todo.Title</td>
+                <td>@todo.Desc</td>
+                <td>@todo.State</td>
+                <td>
+                    <a asp-action="Edit" asp-route-title="@todo.Title" class="btn btn-link p-0">Edit</a> |
+                    <form asp-action="Delete" asp-route-title="@todo.Title" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-link p-0">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
